@@ -188,6 +188,34 @@ admin access through the normal sign-up flow.
 
 ---
 
+## Enable password reset emails
+
+Use the Supabase project connected to the deployment. Deploy the application first,
+then open **Authentication → URL Configuration** and verify that the **Site URL**
+is the public site origin, such as https://caccessroots.vercel.app, with no trailing
+slash. For staging, use a separate Supabase project with its staging site URL.
+
+Under **Authentication → Email Templates → Reset password**, point the reset email
+link to the application’s recovery route. Keep a copy of the existing template
+before saving the change.
+
+~~~html
+<h2>Reset your CAccessRoots password</h2>
+<p>Use the link below to choose a new password.</p>
+<p><a href="{{ .SiteURL }}/auth/recovery?token_hash={{ .TokenHash }}">Reset my password</a></p>
+<p>If you didn’t request a reset, you can ignore this email.</p>
+~~~
+
+Supabase’s default email sender is limited to addresses authorized on the
+Supabase team. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+or an approved Auth Send Email Hook before offering password reset to external
+pilot users. Then use a disposable account to request a link from **Sign in → Forgot
+password?**, open the email in another browser, set a new password, and sign in.
+Confirm that the old password fails and that submitting the same reset link again
+shows the expired-link message.
+
+---
+
 ## Things to know after you ship
 
 **Capacity and upgrade triggers (checked September 2026).** The app no longer
