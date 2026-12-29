@@ -47,6 +47,9 @@ export async function updateSession(request: NextRequest) {
   const isPublic =
     path === "/" ||
     path === "/request" ||
+    path === "/forgot-password" ||
+    path === "/auth/recovery" ||
+    path === "/update-password" ||
     path.startsWith("/sign-in") ||
     path.startsWith("/sign-up") ||
     path.startsWith("/auth/callback") ||
