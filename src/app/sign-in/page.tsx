@@ -51,6 +51,11 @@ function SignInForm() {
         </div>
         <h1 className="font-serif text-3xl text-forest-700 mt-2">Welcome back.</h1>
         <p className="text-sm text-olive-700 mt-1">Sign in to continue.</p>
+        {params.get("passwordReset") === "1" && (
+          <p role="status" className="mt-4 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-800">
+            Your password was updated. Sign in with your new password.
+          </p>
+        )}
 
         <form onSubmit={onSubmit} className="space-y-4 mt-6">
           <div>
@@ -62,6 +67,9 @@ function SignInForm() {
             <label className="label" htmlFor="password">Password</label>
             <input id="password" type="password" required className="input"
               value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Link href="/forgot-password" className="mt-2 inline-block text-sm text-brand-700 underline">
+              Forgot password?
+            </Link>
           </div>
           {error && (
             <p className="text-sm text-terra-700 bg-terra-50 px-3 py-2 rounded-lg">
